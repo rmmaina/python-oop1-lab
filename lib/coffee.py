@@ -1,29 +1,34 @@
 class Coffee:
-    VALID_SIZES = ["Small", "Medium", "Large"]
+    """
+    Coffee class represents a coffee item in the bookstore.
+    """
 
     def __init__(self, size, price):
-        # Validate size
-        if size in Coffee.VALID_SIZES:
-            self._size = size
-        else:
-            print("size must be Small, Medium, or Large")
-            self._size = "Medium"  # default size
-
+        """
+        Initialize coffee with size and price.
+        """
+        self.size = size  # uses setter
         self.price = price
 
-    # Property for size
     @property
     def size(self):
         return self._size
 
     @size.setter
     def size(self, value):
-        if value in Coffee.VALID_SIZES:
-            self._size = value
-        else:
+        """
+        Ensure size is Small, Medium, or Large.
+        """
+        if value not in ["Small", "Medium", "Large"]:
             print("size must be Small, Medium, or Large")
+            self._size = None
+        else:
+            self._size = value
 
-    # Method to tip
     def tip(self):
+        """
+        Add a tip to the coffee.
+        """
         print("This coffee is great, here’s a tip!")
         self.price += 1
+        
